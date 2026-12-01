@@ -39,6 +39,11 @@ export function useProducts(search: string = "") {
       }
     }
 
+    if (!search.trim()) {
+      void loadProducts();
+      return () => controller.abort();
+    }
+
     const timer = window.setTimeout(() => {
       void loadProducts();
     }, 300);
